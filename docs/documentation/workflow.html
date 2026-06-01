@@ -411,6 +411,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 <hr>
+<hr>
 </section>
 <section id="installation" class="level1">
 <h1>Installation</h1>
@@ -439,29 +440,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>When using <strong>Docker</strong> you need to download and install the Docker container which contains the software for the analysis. <strong>For Singularity and Apptainer this step is not needed!</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-O</span>  https://barbansonbiotech.eu/download/scellgen/containers/mabid/scellgen_mabid_v8.tar.gz</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> load <span class="op">&lt;</span> scellgen_mabid_v8.tar.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-O</span>  https://barbansonbiotech.eu/download/scellgen/containers/mabid/scellgen_mabid_v8.tar.gz</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> load <span class="op">&lt;</span> scellgen_mabid_v8.tar.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="scellgenpy-sample-sheet-only-installation" class="level3">
 <h3 class="anchored" data-anchor-id="scellgenpy-sample-sheet-only-installation">Scellgenpy (sample sheet only) installation</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install https://barbansonbiotech.eu/download/scellgen/sCellgenPythonSampleSheet.zip</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install https://barbansonbiotech.eu/download/scellgen/sCellgenPythonSampleSheet.zip</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install https://barbansonbiotech.eu/download/scellgen/sCellgenPythonSampleSheet.zip</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can instead of installing sCellGenpy also use Docker.</p>
 </section>
 </section>
 <section id="download-the-workflow" class="level2">
 <h2 class="anchored" data-anchor-id="download-the-workflow">Download the workflow</h2>
 <p>The command below downloads the workflow and enters the workflow folder:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://barbansonbiotech.eu/download/scellgen/workflow/download_workflow.sh  <span class="kw">|</span> <span class="fu">bash</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> scellgenmabidworkflow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://barbansonbiotech.eu/download/scellgen/workflow/download_workflow.sh  <span class="kw">|</span> <span class="fu">bash</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> scellgenmabidworkflow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://barbansonbiotech.eu/download/scellgen/workflow/download_workflow.sh  <span class="kw">|</span> <span class="fu">bash</span> <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> scellgenmabidworkflow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="prepare-references" class="level2">
 <h2 class="anchored" data-anchor-id="prepare-references">Prepare references</h2>
 <p>The workflow requires a reference Fasta file and a gene annotation gtf or gff file.</p>
 <p>The test datasets are mouse based.</p>
 <p>In the workflow folder use this command to pull the latest Mouse reference Fasta and annotations from Ensembl:</p>
-<pre><code>./download_reference.sh mus_musculus</code></pre>
 <pre><code>./download_reference.sh mus_musculus</code></pre>
 <p>You can replace <code>mus_musculus</code> with <code>homo_sapiens</code> to download the latest human assembly.</p>
 <hr>
@@ -475,7 +471,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>To run bulk gDNA only test samples (fastest test):</p>
 <p>NOTE: you can run the steps in the pipeline using <strong>Docker</strong> or <strong>Singularity / Apptainer</strong>, <a href="#profiles" title="#profiles">this is configured using the <code>-profile</code> flag</a>.</p>
 <pre><code>nextflow run main.nf -profile singularity,test --outdir testrun_bulk_result</code></pre>
-<pre><code>nextflow run main.nf -profile singularity,test --outdir testrun_bulk_result</code></pre>
 <p><img src="../assets/images/nextflow_test_run.png" class="img-fluid"></p>
 <p>If this test passes the workflow works correctly.</p>
 <p>The only remaining hurdle is to prepare your own samplesheets using <code>scellgen_generate_mabid_workflow_config</code>.</p>
@@ -484,20 +479,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="using-scellgen_generate_mabid_workflow_config-without-docker">Using scellgen_generate_mabid_workflow_config without docker</h2>
 <pre><code>scellgen_generate_mabid_workflow_config \
     ./test_inputs/bulk*/*.xlsx \
-    --out testrun_bulk_samplesheet.csv
-
-nextflow run main.nf \
-    -c nextflow.config \
-    --input testrun_bulk_samplesheet.csv \
-    --outdir testrun_bulk_results \
-    -ansi-log false -profile singularity \
-    --fasta references/mus_musculus/115/Mus_musculus.GRCm39.dna_sm.primary_assembly.fa.gz \
-    --gtf references/mus_musculus/115/Mus_musculus.GRCm39.115.gtf.gz</code></pre>
-<pre><code>scellgen_generate_mabid_workflow_config \
-    ./test_inputs/bulk*/*.xlsx \
-    --out testrun_bulk_samplesheet.csv
-
-nextflow run main.nf \
+    --out testrun_bulk_samplesheet.csv</code></pre>
+<pre><code>nextflow run main.nf \
     -c nextflow.config \
     --input testrun_bulk_samplesheet.csv \
     --outdir testrun_bulk_results \
@@ -508,7 +491,6 @@ nextflow run main.nf \
 <section id="using-docker" class="level2">
 <h2 class="anchored" data-anchor-id="using-docker">Using docker</h2>
 <p>The command below runs the script scellgen_generate_mabid_workflow_config from a docker container, this is helpful in cases where no Python environment is available.</p>
-<pre><code>docker run -v "$(pwd)":/work -w /work --rm scellgen_mabid:latest scellgen_generate_mabid_workflow_config test_inputs/bulk*/*.xlsx --out testrun_bulk_samplesheet.csv</code></pre>
 <pre><code>docker run -v "$(pwd)":/work -w /work --rm scellgen_mabid:latest scellgen_generate_mabid_workflow_config test_inputs/bulk*/*.xlsx --out testrun_bulk_samplesheet.csv</code></pre>
 </section>
 <section id="full-workflow-run" class="level2">
@@ -525,16 +507,8 @@ nextflow run main.nf \
     -ansi-log false -profile singularity \
     --fasta references/mus_musculus/115/Mus_musculus.GRCm39.dna_sm.primary_assembly.fa.gz \
     --gtf references/mus_musculus/115/Mus_musculus.GRCm39.115.gtf.gz</code></pre>
-<pre><code>scellgen_generate_mabid_workflow_config \
-    ./test_inputs/*/*.xlsx \
-    --out testrun_full_samplesheet.csv
-
-nextflow run main.nf \
-    -c nextflow.config \
-    --input testrun_full_samplesheet.csv \
-    --outdir testrun_full_results -ansi-log false -profile singularity \
-    --fasta references/mus_musculus/115/Mus_musculus.GRCm39.dna_sm.primary_assembly.fa.gz \
-    --gtf references/mus_musculus/115/Mus_musculus.GRCm39.115.gtf.gz</code></pre>
+<hr>
+<hr>
 </section>
 </section>
 <section id="workflow-configuration" class="level1">
@@ -612,22 +586,9 @@ nextflow run main.nf \
 └── gDNA
     ├── R1.fastq.gz
     └── R2.fastq.gz</code></pre>
-<pre><code>BulkLib1
-├── BulkLib1_configuration.xlsx
-└── gDNA
-    ├── R1.fastq.gz
-    └── R2.fastq.gz</code></pre>
 </section>
 <section id="gdna-library-with-negative-control-bulk-only" class="level3">
 <h3 class="anchored" data-anchor-id="gdna-library-with-negative-control-bulk-only">gDNA Library with Negative Control (Bulk only)</h3>
-<pre><code>BulkLib2
-├── BulkLib2_configuration.xlsx
-├── gDNA
-│&nbsp;&nbsp; ├── R1.fastq.gz
-│&nbsp;&nbsp; └── R2.fastq.gz
-└── gDNA_negative_control
-    ├── R1.fastq.gz
-    └── R2.fastq.gz</code></pre>
 <pre><code>BulkLib2
 ├── BulkLib2_configuration.xlsx
 ├── gDNA
@@ -695,12 +656,13 @@ nextflow run main.nf \
 <p>The workflow requires a <code>samplesheet.csv</code>, and for each library needs a <code>gdna_adapter_config.txt</code> file. This file can created from the library configuration files using the script <code>scellgen_generate_mabid_workflow_config</code>.</p>
 <p>When you have collected all reads and configured all xlsx files into the folder <code>inputs</code> as <a href="#input_directory_structure" title="#input_directory_structure">described here</a>. Then run the command <code>scellgen_generate_mabid_workflow_config ./inputs_full/*/*.xlsx --out samplesheet.csv</code> this writes a single samplesheet based on the excel sheet configuration files and generates <code>gdna_adapter_config.txt</code> file.</p>
 <p>You can still make changes to the <code>*adapter_config.txt</code> files and <code>samplesheet.csv</code> later.</p>
+<hr>
+<hr>
 </section>
 </section>
 <section id="execution" class="level1">
 <h1>Execution</h1>
 <p>To execute the workflow, execute the following command in the workflow folder:</p>
-<pre><code>nextflow run main.nf -c nextflow.config --input samplesheet.csv --outdir results -ansi-log false -profile singularity_slurm --fasta /path/to/genome.fa --gtf /path/to/annotations.gtf</code></pre>
 <pre><code>nextflow run main.nf -c nextflow.config --input samplesheet.csv --outdir results -ansi-log false -profile singularity_slurm --fasta /path/to/genome.fa --gtf /path/to/annotations.gtf</code></pre>
 <section id="profiles" class="level2">
 <h2 class="anchored" data-anchor-id="profiles">Profiles</h2>
@@ -708,6 +670,8 @@ nextflow run main.nf \
 <p>Use <code>-profile singularity,slurm</code> to submit jobs to <strong>SLURM</strong> and run the jobs in <strong>Singularity</strong> containers</p>
 <p>Use <code>-profile apptainer,slurm</code> to submit jobs to <strong>SLURM</strong> and run the jobs in <strong>Apptainer</strong> containers</p>
 <p>Use <code>-profile docker,slurm</code> to submit jobs to <strong>SLURM</strong> and run the jobs in <strong>Docker</strong> containers. <a href="#docker_container_installation" title="#docker_container_installation">Requires the docker image to be installed</a></p>
+<hr>
+<hr>
 </section>
 </section>
 <section id="technical" class="level1">
@@ -779,6 +743,8 @@ nextflow run main.nf \
 <p>In IGV, the reads can be colored based on barcode by selecting <code>BC</code>. <a href="#tagged-bam-files" title="#tagged-bam-files">See here for a list of all tags</a></p>
 <p><img src="../assets/images/igv_bam_cutsites_bc.png" class="img-fluid"></p>
 <p>Only reads which are <strong>unique</strong> and do not have the <code>qcfail</code> tag are counted in the final count tables and coverage files.</p>
+<hr>
+<hr>
 </section>
 </section>
 <section id="results" class="level1">
@@ -793,30 +759,6 @@ nextflow run main.nf \
 </ul>
 <section id="example-output-tree" class="level2">
 <h2 class="anchored" data-anchor-id="example-output-tree">Example Output Tree</h2>
-<pre><code>results/
-├── adapter_trimming
-│   ├── sample1_gDNA_S1_L001_R1_001.part_001.cutadapt.log
-│   └── sample1_gDNA_S1_L001_R1_001.part_001.trim.fastq.gz
-├── coverage
-│   └── gDNA
-│       ├── excluded
-│       │   └── sample1_demultiplexfail.bigWig
-│       ├── sample1_target1.bigWig
-│       └── sample1_target2.bigWig
-├── loom
-│   └── gDNA
-│       ├── sample1_target1_gDNA.loom
-│       └── sample1_target2_gDNA.loom
-├── multiqc
-│   ├── multiqc_data/
-│   └── multiqc_report.html
-├── pipeline_info
-│   ├── execution_report_YYYY-MM-DD_HH-MM-SS.html
-│   └── execution_trace_YYYY-MM-DD_HH-MM-SS.txt
-└── tagged
-    └── gDNA
-        ├── sample1_gDNA.tagged.bam
-        └── sample1_gDNA.tagged.bam.bai</code></pre>
 <pre><code>results/
 ├── adapter_trimming
 │   ├── sample1_gDNA_S1_L001_R1_001.part_001.cutadapt.log
@@ -918,8 +860,6 @@ nextflow run main.nf \
 <p>The LOOM files <strong>have one layer per restriction enzyme</strong>, the bin size is configurable in the config file (or can be passed using <code>--bin_size</code>). Each modality and subsample are stored in separate LOOM files.</p>
 <pre><code>sample = ad.io.read_loom('test.loom')
 sample[:,100:].var</code></pre>
-<pre><code>sample = ad.io.read_loom('test.loom')
-sample[:,100:].var</code></pre>
 <p><img src="../assets/images/loom.png" class="img-fluid"></p>
 </section>
 <section id="normalized-counts" class="level3">
@@ -936,27 +876,7 @@ sample[:,100:].var</code></pre>
   Minimum reads in a passing cell: 7
   QC failing cells: 843
   QC passing cells: 151</code></pre>
-<pre><code>Sample1_A_H3K4me1_gDNA:
-  Average bins per cell: 12
-  Average reads per cell: 13
-  Maximum reads in a passing cell: 57
-  Minimum reads in a passing cell: 7
-  QC failing cells: 843
-  QC passing cells: 151</code></pre>
 <p>And in the folder <code>tagged</code> the statistics on the read level:</p>
-<pre><code>overall_statistics:
-  Sample1_A_gDNA:
-    reads: 62469631
-    reads&gt;H3K27ac&gt;mapped: 1373240
-    reads&gt;H3K27ac&gt;mapped&gt;duplicate: 750900
-    reads&gt;H3K27ac&gt;mapped&gt;pass: 622340
-    reads&gt;H3K27me3&gt;mapped: 12950771
-    reads&gt;H3K27me3&gt;mapped&gt;duplicate: 7162070
-    reads&gt;H3K27me3&gt;mapped&gt;pass: 5788701
-    reads&gt;H3K36me3&gt;mapped: 23386928
-    reads&gt;H3K36me3&gt;mapped&gt;duplicate: 12936827
-    reads&gt;H3K36me3&gt;mapped&gt;pass: 10450101
-    reads&gt;not_demultiplexed: 5274</code></pre>
 <pre><code>overall_statistics:
   Sample1_A_gDNA:
     reads: 62469631
@@ -985,6 +905,8 @@ sample[:,100:].var</code></pre>
 <section id="pipeline-information" class="level3">
 <h3 class="anchored" data-anchor-id="pipeline-information">Pipeline information</h3>
 <p>Output files * <code>pipeline_info/</code> + Reports generated by Nextflow: <code>execution_report.html</code>, <code>execution_timeline.html</code>, <code>execution_trace.txt</code> and <code>pipeline_dag.dot</code>/<code>pipeline_dag.svg</code>. + Reports generated by the pipeline: <code>pipeline_report.html</code>, <code>pipeline_report.txt</code> and <code>software_versions.yml</code>. The <code>pipeline_report*</code> files will only be present if the <code>--email</code> / <code>--email_on_fail</code> parameter’s are used when running the pipeline. + Reformatted samplesheet files used as input to the pipeline: <code>samplesheet.valid.csv</code>. + Parameters used by the pipeline run: <code>params.json</code>.</p>
+<hr>
+<hr>
 </section>
 </section>
 </section>
